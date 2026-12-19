@@ -2,7 +2,7 @@
 
 ## Use case diagram
 
-![Use case diagram](use-case-diagram.svg)
+![Use case diagram](use-case-diagram.svg?v=2)
 
 Source: [use-case-diagram.puml](use-case-diagram.puml)
 
