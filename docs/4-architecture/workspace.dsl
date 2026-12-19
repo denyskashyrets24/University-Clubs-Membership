@@ -1,33 +1,35 @@
-workspace "Name of Your System" "One sentence: what the system is for." {
+workspace "ClubHub" "Student club memberships at a university: publish clubs, apply, decide." {
 
     model {
-        roleOne = person "Role One" "What this person wants from the system"
-        roleTwo = person "Role Two" "What this person wants from the system"
+        student = person "Student" "Browses open clubs and applies for membership"
+        clubPresident = person "Club President" "Publishes clubs and decides on membership requests"
 
-        yourSystem = softwareSystem "Name of Your System" "What the system does, in one sentence" {
-            webApp = container "Web App" "What the users see and do here" "HTML, JavaScript" "Browser"
-            api = container "API" "The business rules of the system" "Python"
-            database = container "Database" "What the system remembers" "SQLite" "Database"
+        clubHub = softwareSystem "ClubHub" "Clubs, membership requests, and decisions of one university" {
+            webApp = container "Web App" "Pages for students and club presidents" "HTML, JavaScript" "Browser"
+            api = container "API" "Business rules and the REST API" "Python"
+            database = container "Database" "Clubs, categories, membership requests, people, e-mails to send" "SQLite" "Database"
         }
 
-        externalSystem = softwareSystem "External System" "What it does for your system" "External"
+        emailService = softwareSystem "E-mail Service" "Delivers e-mail notifications" "External"
 
-        roleOne -> webApp "Does something with"
-        roleTwo -> webApp "Does something else with"
+        student -> webApp "Browses clubs and applies with"
+        clubPresident -> webApp "Publishes clubs and decides with"
         webApp -> api "Calls" "JSON/HTTP"
         api -> database "Reads and writes" "SQL"
-        api -> externalSystem "Sends something through" "HTTPS"
+        api -> emailService "Sends notifications through" "SMTP"
     }
 
     views {
-        systemContext yourSystem "context" {
+        systemContext clubHub "context" {
             include *
             autolayout tb
         }
-        container yourSystem "containers" {
+
+        container clubHub "containers" {
             include *
             autolayout tb
         }
+
         styles {
             element "Person" {
                 shape Person
@@ -39,18 +41,18 @@ workspace "Name of Your System" "One sentence: what the system is for." {
                 color #ffffff
             }
             element "External" {
-                background #8a8a8a
+                background #999999
                 color #ffffff
             }
             element "Container" {
                 background #438dd5
                 color #ffffff
             }
-            element "Database" {
-                shape Cylinder
-            }
             element "Browser" {
                 shape WebBrowser
+            }
+            element "Database" {
+                shape Cylinder
             }
         }
     }
