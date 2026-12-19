@@ -22,6 +22,20 @@ ClubHub is a small web system for managing student club memberships at a univers
 
 How AI was used: [docs/ai-log.md](docs/ai-log.md).
 
+## Run the code
+
+Python 3.10 or newer; nothing to install.
+
+```bash
+python3 src/api.py
+```
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Details and example requests: [docs/5-build](docs/5-build/README.md#how-to-run-it).
+
 ## Business rules
 
 | # | Rule |
@@ -31,5 +45,3 @@ How AI was used: [docs/ai-log.md](docs/ai-log.md).
 | BR-3 | A club president can approve a membership request only while the club has a free spot. |
 | BR-4 | A membership request that gets no answer within 7 days expires, so that the student can apply elsewhere. |
 | BR-5 | A student can withdraw a membership request while it is Submitted or Approved. |
-
-<!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
